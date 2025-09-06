@@ -29,7 +29,7 @@ TcpClient::TcpClient(QWidget *parent)
     connect(&m_tcpSocket, SIGNAL(readyRead()), this, SLOT(receiveMsg()));
 
     // 绑定连接中断后的响应
-    // connect(&m_tcpSocket, SIGNAL(disconnected()), this, SLOT(showDisconnection()));
+    connect(&m_tcpSocket, SIGNAL(disconnected()), this, SLOT(showDisconnection()));
 
     //连接服务器
     m_tcpSocket.connectToHost(QHostAddress(m_strIP), m_usPort);
@@ -532,7 +532,7 @@ void TcpClient::on_login_pb_clicked()
     // 合理性判断
     if(!strName.isEmpty() && !strPwd.isEmpty())
     {
-        PDU *pdu = mkPDU(0); // 实际消息体积为0
+        PDU *pdu = mkPDU(0); // 实际消息体积为0（caData不算在uiMsgLen中）
         pdu -> uiMsgType = ENUM_MSG_TYPE_LOGIN_REQUEST; // 设置为登录请求消息类型
         // 拷贝用户名和密码信息到caData
         memcpy(pdu -> caData, strName.toStdString().c_str(), 32); // 由于数据库设定的32位，所以最多只拷贝前32位

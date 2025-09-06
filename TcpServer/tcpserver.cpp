@@ -22,7 +22,7 @@ TcpServer::TcpServer(QWidget *parent)
     // .listen(QHostAddress(m_strIP), m_usPort);: 这是 QTcpServer 类的一个成员函数，用于启动服务器监听
     MyTcpServer::getInstance().listen(QHostAddress(m_strIP), m_usPort);
 
-    // 服务器运行时将所有用户设置为离线状态
+    // 服务器最初运行时将所有用户设置为离线状态
     DBOperate::getInstance().setAllUsersOffline();
 }
 

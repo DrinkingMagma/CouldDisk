@@ -46,6 +46,7 @@ public slots:
     void showDisconnection();
 
 private slots:
+    // QT根据特定命名(on_<objectName>_<signalName>())自动查找该行为的槽函数
     void on_login_pb_clicked();
 
     void on_regist_pb_clicked();

@@ -15,8 +15,10 @@ public:
     explicit OperateWidget(QWidget *parent = nullptr);
     // 将OperateWidget设置为单例模式
     static OperateWidget &getInstance();
+    // 获取好友页面实例
     Friend *getPFriend() const;
-    void setUserLabel(const char* name); // 设置登录用户信息的Label值
+    // 设置登录用户信息的Label值
+    void setUserLabel(const char* name);
     FileSystem *getPFileSystem() const;
 
 private:

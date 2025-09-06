@@ -1,0 +1,10 @@
+<RCC>
+    <qresource prefix="/">
+        <file>client.config</file>
+        <file>icon/dir.svg</file>
+        <file>icon/file.svg</file>
+    </qresource>
+    <qresource prefix="/imageMagick">
+        <file>ImageMagick-Fix-PNG.bat</file>
+    </qresource>
+</RCC>
